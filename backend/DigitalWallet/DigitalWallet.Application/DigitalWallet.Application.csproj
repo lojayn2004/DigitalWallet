@@ -6,4 +6,24 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <Folder Include="Common\Dtos\BankAccc\" />
+    <Folder Include="Features\Auth\Commands\Login\" />
+    <Folder Include="Features\BankAccounts\Commands\DeleteBankAccount\" />
+    <Folder Include="Features\BankAccounts\Queries\GetAllMyBankAccounts\" />
+    <Folder Include="Features\BankTransactions\Commands\SendMoneyCommand\" />
+    <Folder Include="Features\BankTransactions\Queries\GetMyTransactions\" />
+    <Folder Include="Features\Bank\Commands\AddBank\" />
+    <Folder Include="Features\Bank\Commands\DeleteBank\" />
+    <Folder Include="Features\Bank\Queries\GetAllBanks\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MediatR" Version="15.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\DigitalWallet.Domain\DigitalWallet.Domain.csproj" />
+  </ItemGroup>
+
 </Project>

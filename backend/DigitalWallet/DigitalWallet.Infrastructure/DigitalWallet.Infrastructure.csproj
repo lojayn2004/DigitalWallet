@@ -16,7 +16,15 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\DigitalWallet.Application\DigitalWallet.Application.csproj" />
     <ProjectReference Include="..\DigitalWallet.Domain\DigitalWallet.Domain.csproj" />
   </ItemGroup>
+
+
+	<ItemGroup>
+		<None Update="Data\Seeding\Banks\banks.json">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+	</ItemGroup>
 
 </Project>

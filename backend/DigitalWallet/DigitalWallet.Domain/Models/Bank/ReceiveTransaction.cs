@@ -18,7 +18,7 @@ namespace DigitalWallet.Domain.Models.Bank
         public JsonDocument? ExtraInfo { get; private set; }
 
 
-        public ReceiveTransaction Create(Guid accountId, string referenceCode, DateTimeOffset receivedAt, 
+        public static ReceiveTransaction Create(Guid accountId, string referenceCode, DateTimeOffset receivedAt, 
             decimal amount, JsonDocument? extraInfo = null)
         {
             var transaction = new ReceiveTransaction()
