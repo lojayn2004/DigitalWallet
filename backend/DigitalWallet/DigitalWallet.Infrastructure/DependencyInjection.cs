@@ -2,6 +2,7 @@
 using DigitalWallet.Infrastructure.Data;
 using DigitalWallet.Infrastructure.Data.Seeding.Banks;
 using DigitalWallet.Infrastructure.Implementations.BackgroundServices;
+using DigitalWallet.Infrastructure.Implementations.Idempotency;
 using DigitalWallet.Infrastructure.Implementations.Repositories;
 using DigitalWallet.Infrastructure.Implementations.TransactionParsers;
 using DigitalWallet.Infrastructure.Jobs;
@@ -44,6 +45,8 @@ namespace DigitalWallet.Infrastructure
 
             services.AddScoped<IBackgroundJobService, HangfireBackgroundService>();
             services.AddScoped<IJobSchedular, JobSchedular>();
+
+            services.AddScoped<IIdempotencyService, IdempotencyService>();
 
 
 

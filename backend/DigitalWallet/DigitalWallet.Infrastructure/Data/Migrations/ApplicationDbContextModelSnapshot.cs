@@ -112,6 +112,24 @@ namespace DigitalWallet.Infrastructure.Data.Migrations
                     b.ToTable("ApplicationUser");
                 });
 
+            modelBuilder.Entity("DigitalWallet.Infrastructure.Implementations.Idempotency.IdempotentRequest", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreatedOnUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("idempotent_request", (string)null);
+                });
+
             modelBuilder.Entity("DigitalWallet.Infrastructure.Jobs.FailedReceiveTransactionJob", b =>
                 {
                     b.Property<Guid>("Id")

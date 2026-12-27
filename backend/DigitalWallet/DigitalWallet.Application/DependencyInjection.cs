@@ -1,4 +1,5 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+﻿using DigitalWallet.Application.Behaviours;
+using Microsoft.Extensions.DependencyInjection;
 
 
 namespace DigitalWallet.Application
@@ -11,6 +12,7 @@ namespace DigitalWallet.Application
             {
                 options.RegisterServicesFromAssembly(typeof(IAssemblyMarker).Assembly);
 
+                options.AddOpenBehavior(typeof(IdempotentCommandPipelineBehavior<,>));
             });
 
 

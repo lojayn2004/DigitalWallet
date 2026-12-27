@@ -11,7 +11,7 @@ namespace DigitalWallet.Infrastructure.Jobs
         IServiceProvider _serviceProvider)
     {
 
-        [AutomaticRetry(Attempts = 3, OnAttemptsExceeded = AttemptsExceededAction.Fail)]
+        [AutomaticRetry(Attempts = 1, OnAttemptsExceeded = AttemptsExceededAction.Fail)]
 
         public async Task HandleAsync(Guid AccountId, string data, string bankName, PerformContext? context, CancellationToken ct)
         {
@@ -26,6 +26,8 @@ namespace DigitalWallet.Infrastructure.Jobs
                 var transactionsRepo = _unitOfWork.GetRepository<ReceiveTransaction>();
                 foreach (var rawTrans in rawTransactions)
                 {
+                    Console.WriteLine($"RAWWWWWWWWWWWWWWWW TRANSACTION::: {rawTrans}");
+
                     var transactionDto = _transactionParser.Parse(rawTrans);
 
                     transactionsRepo.Add(ReceiveTransaction.Create(AccountId, transactionDto.ReferenceCode,
