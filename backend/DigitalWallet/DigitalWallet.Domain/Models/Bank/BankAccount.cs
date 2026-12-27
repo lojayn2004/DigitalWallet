@@ -15,16 +15,19 @@
 
         public decimal Balance { get; private set; }
 
+        public string Currency { get; private set; } = default!;
+
         // later we could add created at 
 
-        public static BankAccount Create(Guid bankId, Guid userId, decimal balance)
+        public static BankAccount Create(Guid bankId, Guid userId, decimal balance, string currency)
         {
             var newAccount = new BankAccount()
             {
                 Id = Guid.NewGuid(),
                 BankId = bankId,
-                UserId  = userId,
-                Balance = balance
+                UserId = userId,
+                Balance = balance,
+                Currency = currency
             };
 
             return newAccount;

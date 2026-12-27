@@ -1,10 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿
+using FluentValidation;
 
 namespace DigitalWallet.Application.Features.BankTransactions.Commands.RecieveMoneyCommand
 {
-    internal class ReceiveMoneyCommandValidator
+    public class ReceiveMoneyCommandValidator: AbstractValidator<ReceiveMoneyCommand>
     {
     }
 }

@@ -24,7 +24,7 @@ namespace DigitalWallet.Application.Features.BankAccounts.Commands.AddBankAccoun
             if(user == null) 
                 return Result<AddBankAccountCommandResult>.Failure(UserErrors.NotFound);
 
-            var bankAccount = BankAccount.Create(request.BankId, request.UserId, request.initialBalance);
+            var bankAccount = BankAccount.Create(request.BankId, request.UserId, request.initialBalance, request.currency);
 
             var bankAccountsRepo = _unitOfWork.GetRepository<BankAccount>();
             bankAccountsRepo.Add(bankAccount);

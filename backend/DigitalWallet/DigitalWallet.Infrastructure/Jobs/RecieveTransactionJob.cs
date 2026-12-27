@@ -26,8 +26,7 @@ namespace DigitalWallet.Infrastructure.Jobs
                 var transactionsRepo = _unitOfWork.GetRepository<ReceiveTransaction>();
                 foreach (var rawTrans in rawTransactions)
                 {
-                    Console.WriteLine($"RAWWWWWWWWWWWWWWWW TRANSACTION::: {rawTrans}");
-
+                    
                     var transactionDto = _transactionParser.Parse(rawTrans);
 
                     transactionsRepo.Add(ReceiveTransaction.Create(AccountId, transactionDto.ReferenceCode,

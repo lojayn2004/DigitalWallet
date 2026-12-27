@@ -4,6 +4,9 @@ namespace DigitalWallet.Domain.Result
 {
     public enum ErrorType
     {
-        NotFound, Validation, Unauthorized
+        NotFound, 
+        Validation,
+        Unauthorized,
+        Conflict
     }
 }

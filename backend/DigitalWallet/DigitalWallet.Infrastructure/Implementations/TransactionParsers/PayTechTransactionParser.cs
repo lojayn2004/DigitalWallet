@@ -13,12 +13,7 @@ namespace DigitalWallet.Infrastructure.Implementations.TransactionParsers
         {
             var parts = transactionLine.Split("#");
 
-            Console.WriteLine($"dksssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss");
-            foreach(var part in parts)
-            {
-                Console.WriteLine(part);
-            }
-            Console.WriteLine($"dksssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss");
+           
 
             var referenceCode = parts[1];
 

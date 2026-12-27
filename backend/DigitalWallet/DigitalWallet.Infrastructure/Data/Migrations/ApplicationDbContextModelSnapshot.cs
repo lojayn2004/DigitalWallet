@@ -51,6 +51,13 @@ namespace DigitalWallet.Infrastructure.Data.Migrations
                     b.Property<Guid>("BankId")
                         .HasColumnType("uuid");
 
+                    b.Property<string>("Currency")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(3)
+                        .HasColumnType("character varying(3)")
+                        .HasDefaultValue("EGY");
+
                     b.Property<Guid>("UserId")
                         .HasColumnType("uuid");
 

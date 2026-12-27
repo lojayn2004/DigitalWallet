@@ -6,6 +6,8 @@
 
         public Guid BankId { get; set; }
 
-        public decimal InitialBalanace { get; set; } 
+        public decimal InitialBalanace { get; set; }
+
+        public string Currency { get; set; } = "EGY";
     }
 }

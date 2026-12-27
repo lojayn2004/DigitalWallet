@@ -1,6 +1,7 @@
+using DigitalWallet.API.Exception;
+using DigitalWallet.Application;
 using DigitalWallet.Application.Contracts;
 using DigitalWallet.Infrastructure;
-using DigitalWallet.Application;
 using Hangfire;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -8,14 +9,18 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 
 builder.Services.AddControllers();
-//builder.Services.AddOpenApi();
 builder.Services.AddSwaggerGen();
 
 builder.Services.RegisterInfraStructureServices(builder.Configuration);
 builder.Services.RegisterApplicationServices();
 
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+builder.Services.AddProblemDetails();
+
+
 
 var app = builder.Build();
+
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
@@ -24,6 +29,8 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
     await app.Services.SeedDataAsync(CancellationToken.None);
 }
+
+app.UseExceptionHandler();
 
 app.UseHttpsRedirection();
 
