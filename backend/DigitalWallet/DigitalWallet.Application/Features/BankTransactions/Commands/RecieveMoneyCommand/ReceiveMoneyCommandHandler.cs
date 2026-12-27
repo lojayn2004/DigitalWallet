@@ -7,7 +7,7 @@ using MediatR;
 namespace DigitalWallet.Application.Features.BankTransactions.Commands.RecieveMoneyCommand
 {
     public class ReceiveMoneyCommandHandler(IUnitOfWork _unitOfWork,
-        ITransactionParser _transactionParser):
+        IJobSchedular _jobSchedular):
         IRequestHandler<ReceiveMoneyCommand, Result>
     {
         public async Task<Result> Handle(ReceiveMoneyCommand request, CancellationToken cancellationToken)
@@ -18,17 +18,7 @@ namespace DigitalWallet.Application.Features.BankTransactions.Commands.RecieveMo
             if (account == null)
                 return Result.Failure(AccountErrors.NotFound);
 
-            var rawTransactions = request.data.Split("\n");
-            var transactionsRepo = _unitOfWork.GetRepository<ReceiveTransaction>();
-            foreach(var rawTrans in rawTransactions)
-            {
-               var transactionDto =  _transactionParser.Parse(rawTrans);
-
-                transactionsRepo.Add(ReceiveTransaction.Create(request.AccountId, transactionDto.ReferenceCode,
-                    transactionDto.RecievedAt, transactionDto.Amount, transactionDto.ExtraInfo));
-            }
-
-            await _unitOfWork.SavaChangesAsync(cancellationToken);
+            _jobSchedular.EnqueueRecieveTransactionProcessing(request.AccountId, request.data, request.bankName);
             return Result.Success();
 
 

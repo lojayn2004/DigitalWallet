@@ -1,12 +1,17 @@
 ﻿using DigitalWallet.Application.Contracts;
 using DigitalWallet.Infrastructure.Data;
 using DigitalWallet.Infrastructure.Data.Seeding.Banks;
+using DigitalWallet.Infrastructure.Implementations.BackgroundServices;
 using DigitalWallet.Infrastructure.Implementations.Repositories;
 using DigitalWallet.Infrastructure.Implementations.TransactionParsers;
+using DigitalWallet.Infrastructure.Jobs;
+using Hangfire;
+using Hangfire.PostgreSql;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 
 namespace DigitalWallet.Infrastructure
 {
@@ -27,7 +32,19 @@ namespace DigitalWallet.Infrastructure
             services.AddScoped<IUnitOfWork, UnitOfWork>();
 
 
-         
+            services.AddHangfire((sp, config) => {
+                config
+                    .UsePostgreSqlStorage(options =>
+                         options.UseNpgsqlConnection(configuration.GetConnectionString("DefaultConnection")));
+              
+                    
+            });
+
+            services.AddHangfireServer();
+
+            services.AddScoped<IBackgroundJobService, HangfireBackgroundService>();
+            services.AddScoped<IJobSchedular, JobSchedular>();
+
 
 
 

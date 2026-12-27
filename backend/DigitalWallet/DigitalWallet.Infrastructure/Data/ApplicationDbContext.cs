@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using DigitalWallet.Infrastructure.Jobs;
+using Microsoft.EntityFrameworkCore;
 
 namespace DigitalWallet.Infrastructure.Data
 {
@@ -17,6 +18,8 @@ namespace DigitalWallet.Infrastructure.Data
 
             modelBuilder.ApplyConfigurationsFromAssembly(typeof(ApplicationDbContext).Assembly);
         }
+
+        public DbSet<FailedReceiveTransactionJob> FailedReceiveTransactionJobs { get; set; }
 
     }
 }

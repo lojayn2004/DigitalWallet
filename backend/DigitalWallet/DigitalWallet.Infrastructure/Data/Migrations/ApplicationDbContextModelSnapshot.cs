@@ -112,6 +112,24 @@ namespace DigitalWallet.Infrastructure.Data.Migrations
                     b.ToTable("ApplicationUser");
                 });
 
+            modelBuilder.Entity("DigitalWallet.Infrastructure.Jobs.FailedReceiveTransactionJob", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("AccountId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Data")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("FailedReceiveTransactionJobs");
+                });
+
             modelBuilder.Entity("DigitalWallet.Domain.Models.Bank.BankAccount", b =>
                 {
                     b.HasOne("DigitalWallet.Domain.Models.Bank.Bank", "Bank")

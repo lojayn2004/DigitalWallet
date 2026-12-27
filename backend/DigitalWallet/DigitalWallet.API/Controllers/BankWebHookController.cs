@@ -12,7 +12,8 @@ namespace DigitalWallet.API.Controllers
         [HttpPost("/acme")]
         public async Task<IActionResult> ReceiveMoneyAcmeBank(ReceiveMoneyDto recieveDto, CancellationToken ct)
         {
-            var command = new ReceiveMoneyCommand(recieveDto.AccountId, recieveDto.data);
+            // must include here webhook signature verification (depends on provider)
+            var command = new ReceiveMoneyCommand(recieveDto.AccountId, recieveDto.data, "acme");
             var result = await _sender.Send(command, ct);
 
             return Ok(result);
@@ -22,8 +23,8 @@ namespace DigitalWallet.API.Controllers
         [HttpPost("/pay-tech")]
         public async  Task<IActionResult> ReceiveMoneyPayTechBank(ReceiveMoneyDto recieveDto, CancellationToken ct)
         {
-
-            var command = new ReceiveMoneyCommand(recieveDto.AccountId, recieveDto.data);
+            // must include here webhook signature verification (depends on provider)
+            var command = new ReceiveMoneyCommand(recieveDto.AccountId, recieveDto.data, "pay-tech");
             var result = await _sender.Send(command, ct);
 
             return Ok(result);
