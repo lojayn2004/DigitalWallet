@@ -1,9 +1,8 @@
-﻿
-
-namespace DigitalWallet.Application.Common.Dtos.SendMoney
+﻿namespace DigitalWallet.Application.Common.Dtos.SendMoney
 {
     public class SendMoneyDto
     {
+        
         public Guid SenderAccountId { get; set; }
 
         public decimal Price { get; set; }

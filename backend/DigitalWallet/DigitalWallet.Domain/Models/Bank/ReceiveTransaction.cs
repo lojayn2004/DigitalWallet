@@ -1,6 +1,4 @@
-﻿using DigitalWallet.Domain.Result;
-using DigitalWallet.Domain.Result.Errors;
-using System.Text.Json;
+﻿using System.Text.Json;
 
 namespace DigitalWallet.Domain.Models.Bank
 {

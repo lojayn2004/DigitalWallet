@@ -1,12 +1,14 @@
 ﻿using DigitalWallet.Application.Contracts;
+using DigitalWallet.Application.Utils;
 using DigitalWallet.Domain.Models.Bank;
 using DigitalWallet.Domain.Result;
 using DigitalWallet.Domain.Result.Errors;
 using MediatR;
+using System.Xml.Linq;
 
 namespace DigitalWallet.Application.Features.BankTransactions.Commands.SendMoneyCommand
 {
-    internal class SendMoneyCommandHandler(IUnitOfWork _unitOfWork) : IRequestHandler<SendMoneyCommand, Result>
+    internal class SendMoneyCommandHandler(IUnitOfWork _unitOfWork, IBankSender _bankSender) : IRequestHandler<SendMoneyCommand, Result>
     {
         public async Task<Result> Handle(SendMoneyCommand request, CancellationToken cancellationToken)
         {
@@ -27,15 +29,18 @@ namespace DigitalWallet.Application.Features.BankTransactions.Commands.SendMoney
             if (receiver.Balance < request.sendDto.Price)
                 return Result.Failure(SendMoneyErrors.InSufficientBalance);
 
-            // 1- format the message 
+            XElement sendMoneyBody = SendMoneyHelpers.GetXmlBodyForSendMoneyToBank(request);
 
-            // 2- send to certain bank
+            var result = await _bankSender.SendMoney(sendMoneyBody);
+            if (!result)
+                return Result.Failure(SendMoneyErrors.CouldNotSendMoney);
 
+            var balanceAfterSending = await _bankSender.GetBalance(sender.Id);
+            sender.UpdateBalance(balanceAfterSending);
+
+            await _unitOfWork.SavaChangesAsync(cancellationToken);
 
             return Result.Success();
-
-
-
 
         }
     }

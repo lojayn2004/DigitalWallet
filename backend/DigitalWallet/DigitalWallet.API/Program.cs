@@ -1,5 +1,6 @@
 using DigitalWallet.API.Exception;
 using DigitalWallet.Application;
+using DigitalWallet.Application.Contracts;
 using DigitalWallet.Infrastructure;
 using Hangfire;
 
@@ -25,7 +26,6 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
     await app.Services.SeedDataAsync(CancellationToken.None);
 }
-
 
 app.UseExceptionHandler();
 

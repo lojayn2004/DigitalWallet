@@ -5,6 +5,7 @@ using DigitalWallet.Infrastructure.Data.Seeding.Roles;
 using DigitalWallet.Infrastructure.Helpers;
 using DigitalWallet.Infrastructure.Implementations.Auth;
 using DigitalWallet.Infrastructure.Implementations.BackgroundServices;
+using DigitalWallet.Infrastructure.Implementations.BankSender;
 using DigitalWallet.Infrastructure.Implementations.Idempotency;
 using DigitalWallet.Infrastructure.Implementations.Repositories;
 using DigitalWallet.Infrastructure.Implementations.TransactionParsers;
@@ -102,7 +103,8 @@ namespace DigitalWallet.Infrastructure
             services.AddKeyedScoped<ITransactionParser, AcmeTransactionParser>("acme");
             services.AddKeyedScoped<ITransactionParser, PayTechTransactionParser>("pay-tech");
 
-
+            services.AddScoped<IBankSender, BankSender>();
+      
 
             services.AddScoped<IDataSeeder, RolesSeeder>();
             services.AddScoped<IDataSeeder, BanksSeeder>();
@@ -126,6 +128,7 @@ namespace DigitalWallet.Infrastructure
             services.AddScoped<IIdentityService, IdentityService>();
             services.AddScoped<IJwtUtils, JwtUtils>();
 
+            services.AddScoped(typeof(IQuery<,>), typeof(Query<,>));
 
 
 

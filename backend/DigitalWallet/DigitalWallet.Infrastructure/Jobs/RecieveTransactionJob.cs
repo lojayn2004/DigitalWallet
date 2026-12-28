@@ -20,7 +20,8 @@ namespace DigitalWallet.Infrastructure.Jobs
             bool isLastAttempt = retryCount >= 3;
             try
             {
-
+                var accountsRepo = _unitOfWork.GetRepository<BankAccount>();
+                var account = await accountsRepo.GetByIdAsync(AccountId, ct);
                 ITransactionParser _transactionParser = _serviceProvider.GetKeyedService<ITransactionParser>(bankName)!;
                 var rawTransactions = data.Split("\n");
                 var transactionsRepo = _unitOfWork.GetRepository<ReceiveTransaction>();
@@ -31,9 +32,14 @@ namespace DigitalWallet.Infrastructure.Jobs
 
                     transactionsRepo.Add(ReceiveTransaction.Create(AccountId, transactionDto.ReferenceCode,
                         transactionDto.RecievedAt, transactionDto.Amount, transactionDto.ExtraInfo));
+
+                    account.AddToBalance(transactionDto.Amount);
                 }
 
-                await _unitOfWork.SavaChangesAsync(CancellationToken.None);
+               
+
+
+                await _unitOfWork.SavaChangesAsync(ct);
             }
             catch (Exception ex)
             {

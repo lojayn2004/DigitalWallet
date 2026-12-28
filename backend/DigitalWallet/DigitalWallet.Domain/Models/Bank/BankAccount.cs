@@ -27,8 +27,6 @@ namespace DigitalWallet.Domain.Models.Bank
             if (balance < 0)
                 return Result<BankAccount>.Failure(AccountErrors.AccountBalanceGreaterThanZero);
 
-
-
             var newAccount = new BankAccount()
             {
                 Id = Guid.NewGuid(),
@@ -42,7 +40,18 @@ namespace DigitalWallet.Domain.Models.Bank
 
         }
 
-      
+        public void UpdateBalance(decimal balance)
+        {
+            Balance = balance;
+
+        }
+
+        public void AddToBalance(decimal amount)
+        {
+            Balance += amount;
+        }
+
+
 
 
 
