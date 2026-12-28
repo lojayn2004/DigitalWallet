@@ -17,7 +17,7 @@
 
         public int PaymentType { get; set; }
 
-        public string ChargeDetails { get; set; }
+        public string ChargeDetails { get; set; } = default!;
 
 
 

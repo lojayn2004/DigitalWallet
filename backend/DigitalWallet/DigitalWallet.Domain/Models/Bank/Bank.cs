@@ -5,7 +5,7 @@ namespace DigitalWallet.Domain.Models.Bank
     {
         public Guid Id { get; private set; }
 
-        public string Name { get; private set; }
+        public string Name { get; private set; } = default!;
 
         public IEnumerable<BankAccount> Accounts { get; set; }
 

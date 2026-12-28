@@ -20,8 +20,11 @@ namespace DigitalWallet.Infrastructure.Implementations.TransactionParsers
             var receivedAtStr = parts[0].Substring(0, 8);
             var receivedAt = DateTime.ParseExact(receivedAtStr, "yyyyMMdd", CultureInfo.InvariantCulture);
             var amountStr = parts[0].Substring(8);
-            var amount = decimal.Parse(amountStr, CultureInfo.InvariantCulture);
 
+            decimal amount = decimal.Parse(
+                 amountStr.Replace(',', '.'),
+                 CultureInfo.InvariantCulture);
+           
 
             var extraInfo = GetJsonDoc(parts[2].Split("/"));
            

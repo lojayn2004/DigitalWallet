@@ -7,14 +7,18 @@ namespace DigitalWallet.API.Controllers
 {
     [ApiController]
     [Route("send")]
-    public class SendMoneyController(ISender _sender): ControllerBase
+    public class SendMoneyController(ISender _sender): APIBaseController
     {
         [HttpPost]
         public async Task<IActionResult> Send(SendMoneyDto sendDto, CancellationToken ct)
         {
             var command = new SendMoneyCommand(sendDto);
             var result = await _sender.Send(command, ct);
-            return Ok(result);
+            if (!result.IsSuccess)
+                return GetProblemResult(result.Error);
+
+
+            return Ok(new { success = true });
         }
     }
 }

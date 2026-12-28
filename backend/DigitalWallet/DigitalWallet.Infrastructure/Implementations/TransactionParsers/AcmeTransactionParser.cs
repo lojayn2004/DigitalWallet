@@ -12,11 +12,10 @@ namespace DigitalWallet.Infrastructure.Implementations.TransactionParsers
         {
             var parts = transactionLine.Split("//");
 
-            foreach(var part in parts)
-            {
-                Console.Write($"PARTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT: ", part);
-            }
-            decimal amount = decimal.Parse(parts[0], CultureInfo.InvariantCulture);
+
+            decimal amount = decimal.Parse(
+                     parts[0].Replace(',', '.'),
+                     CultureInfo.InvariantCulture);
 
             string referenceCode = parts[1];
             DateTimeOffset receivedAt = DateTime.ParseExact(parts[2], "yyyyMMdd", CultureInfo.InvariantCulture);

@@ -1,6 +1,4 @@
-﻿
-
-using DigitalWallet.Application.Contracts;
+﻿using DigitalWallet.Application.Contracts;
 using DigitalWallet.Domain.Models.Bank;
 using System.Text.Json;
 

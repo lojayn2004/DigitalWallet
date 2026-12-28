@@ -1,6 +1,4 @@
-﻿
-
-namespace DigitalWallet.Domain.Result.Errors
+﻿namespace DigitalWallet.Domain.Result.Errors
 {
     public class ValidationErrors
     {

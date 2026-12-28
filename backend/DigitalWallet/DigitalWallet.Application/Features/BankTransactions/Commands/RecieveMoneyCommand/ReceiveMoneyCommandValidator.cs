@@ -16,8 +16,6 @@ namespace DigitalWallet.Application.Features.BankTransactions.Commands.RecieveMo
 
             RuleFor(c => c.data).NotEmpty().WithMessage("Receive Transaction Data Must be not empty");
 
-
-
         }
 
 

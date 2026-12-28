@@ -9,7 +9,7 @@ namespace DigitalWallet.API.Controllers
 
     [ApiController]
     [Route("auth")]
-    public class AuthController(ISender _sender): ControllerBase
+    public class AuthController(ISender _sender): APIBaseController
     {
         [HttpPost("register")]
         public async Task<IActionResult> Register(RegisterDto registerDto, CancellationToken ct)
@@ -18,8 +18,10 @@ namespace DigitalWallet.API.Controllers
                 registerDto.PhoneNumber, registerDto.Password);
 
             var result = await _sender.Send(command, ct);
+            if (!result.IsSuccess)
+                return GetProblemResult(result.Error);
 
-            return Ok(result);
+            return Ok(result.Value);
 
         }
 
@@ -31,8 +33,9 @@ namespace DigitalWallet.API.Controllers
             var command = new LoginCommand(loginDto.Email, loginDto.Password);
 
             var result = await _sender.Send(command, ct);
-
-            return Ok(result);
+            if (!result.IsSuccess)
+                return GetProblemResult(result.Error);
+            return Ok(result.Value);
 
         }
     }

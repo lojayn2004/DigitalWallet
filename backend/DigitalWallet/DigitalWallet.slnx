@@ -1,6 +1,7 @@
 <Solution>
   <Project Path="DigitalWallet.API/DigitalWallet.API.csproj" />
   <Project Path="DigitalWallet.Application/DigitalWallet.Application.csproj" />
+  <Project Path="DigitalWallet.ApplicationTests/DigitalWallet.ApplicationTests.csproj" Id="48daf6c9-735e-4e7e-a607-25d68dba95b1" />
   <Project Path="DigitalWallet.Domain/DigitalWallet.Domain.csproj" />
   <Project Path="DigitalWallet.Infrastructure/DigitalWallet.Infrastructure.csproj" />
 </Solution>

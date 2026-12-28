@@ -24,16 +24,16 @@ namespace DigitalWallet.Application.Features.BankTransactions.Commands.SendMoney
                 return Result.Failure(AccountErrors.NotFound);
 
             if (receiver.Currency != sender.Currency || sender.Currency != request.sendDto.Currency)
-                return Result.Failure(SendMoneyErrors.CurrencyMisMatch);
+                return Result.Failure(MoneyTransactionErrors.CurrencyMisMatch);
 
-            if (receiver.Balance < request.sendDto.Price)
-                return Result.Failure(SendMoneyErrors.InSufficientBalance);
+            if (sender.Balance > request.sendDto.Price)
+                return Result.Failure(MoneyTransactionErrors.InSufficientBalance);
 
             XElement sendMoneyBody = SendMoneyHelpers.GetXmlBodyForSendMoneyToBank(request);
 
             var result = await _bankSender.SendMoney(sendMoneyBody);
             if (!result)
-                return Result.Failure(SendMoneyErrors.CouldNotSendMoney);
+                return Result.Failure(MoneyTransactionErrors.CouldNotSendMoney);
 
             var balanceAfterSending = await _bankSender.GetBalance(sender.Id);
             sender.UpdateBalance(balanceAfterSending);
