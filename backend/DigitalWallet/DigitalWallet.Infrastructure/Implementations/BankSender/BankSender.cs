@@ -3,6 +3,7 @@ using System.Xml.Linq;
 
 namespace DigitalWallet.Infrastructure.Implementations.BankSender
 {
+    // Implemnted when we have a real bank
     internal class BankSender : IBankSender
     {
         public async  Task<bool> SendMoney(XElement sendMoneyData)

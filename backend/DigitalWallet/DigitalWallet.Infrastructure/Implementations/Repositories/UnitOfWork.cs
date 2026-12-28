@@ -25,7 +25,7 @@ namespace DigitalWallet.Infrastructure.Implementations.Repositories
             }
             catch (DbUpdateConcurrencyException ex)
             {
-                //return Result<int>.Failure(CommonErrors.ConcurrencyConflict);
+                
                 return Result<int>.Success(-1);
             }
         }

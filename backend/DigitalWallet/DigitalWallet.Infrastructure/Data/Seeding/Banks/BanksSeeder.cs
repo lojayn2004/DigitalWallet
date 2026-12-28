@@ -16,8 +16,6 @@ namespace DigitalWallet.Infrastructure.Data.Seeding.Banks
             if (_dbContext.Database.GetMigrations().Any())
                 await _dbContext.Database.MigrateAsync(ct);
 
-            Console.WriteLine("Seeding Datatata Asynccccccc ");
-
             if(! (await _dbContext.Set<Bank>().AnyAsync(ct)))
             {
                 var path = Path.Combine(AppContext.BaseDirectory, "Data", "Seeding", "Banks", "banks.json");

@@ -15,11 +15,6 @@ namespace DigitalWallet.Infrastructure.Implementations.Repositories
             return await QueryEvaluator.CreateQuery<Tin, Tout>(query, spec).ToListAsync();
 
         }
-
-        //public Task<Tout?> GetById(BaseSpecification<Tin, Tout> spec)
-        //{
-        //    throw new NotImplementedException();
-        //}
     }
 
    

@@ -11,16 +11,13 @@ namespace DigitalWallet.Domain.Models.Bank
 
         public Bank Bank { get; private set; }
 
-
-        // for simplicity bank account belongs to only one user 
-
         public Guid UserId { get; private set; }
 
         public decimal Balance { get; private set; }
 
         public string Currency { get; private set; } = default!;
 
-        // later we could add created at 
+      
 
         public static Result<BankAccount> Create(Guid bankId, Guid userId, decimal balance, string currency)
         {

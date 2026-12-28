@@ -1,6 +1,5 @@
 using DigitalWallet.API.Exception;
 using DigitalWallet.Application;
-using DigitalWallet.Application.Contracts;
 using DigitalWallet.Infrastructure;
 using Hangfire;
 
