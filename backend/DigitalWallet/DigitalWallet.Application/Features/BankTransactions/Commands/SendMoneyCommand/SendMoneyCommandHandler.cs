@@ -8,7 +8,7 @@ using System.Xml.Linq;
 
 namespace DigitalWallet.Application.Features.BankTransactions.Commands.SendMoneyCommand
 {
-    internal class SendMoneyCommandHandler(IUnitOfWork _unitOfWork, IBankSender _bankSender) : IRequestHandler<SendMoneyCommand, Result>
+    public class SendMoneyCommandHandler(IUnitOfWork _unitOfWork, IBankSender _bankSender) : IRequestHandler<SendMoneyCommand, Result>
     {
         public async Task<Result> Handle(SendMoneyCommand request, CancellationToken cancellationToken)
         {
@@ -26,7 +26,7 @@ namespace DigitalWallet.Application.Features.BankTransactions.Commands.SendMoney
             if (receiver.Currency != sender.Currency || sender.Currency != request.sendDto.Currency)
                 return Result.Failure(MoneyTransactionErrors.CurrencyMisMatch);
 
-            if (sender.Balance > request.sendDto.Price)
+            if (sender.Balance < request.sendDto.Price)
                 return Result.Failure(MoneyTransactionErrors.InSufficientBalance);
 
             XElement sendMoneyBody = SendMoneyHelpers.GetXmlBodyForSendMoneyToBank(request);

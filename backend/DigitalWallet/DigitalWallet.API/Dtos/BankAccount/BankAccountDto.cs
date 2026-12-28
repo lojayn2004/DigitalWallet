@@ -2,7 +2,6 @@
 {
     public class BankAccountDto
     {
-        public Guid UserId { get; set; }
 
         public Guid BankId { get; set; }
 

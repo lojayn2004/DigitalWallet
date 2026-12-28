@@ -9,8 +9,6 @@ namespace DigitalWallet.Application.Features.BankTransactions.Specifications
         public Guid Id { get;  set; }
         public Guid AccountId { get;  set; }
 
-        public BankAccount Account { get;  set; }
-
         public DateTimeOffset RecievedAt { get;  set; }
 
         public string ReferenceCode { get;  set; } = default!;

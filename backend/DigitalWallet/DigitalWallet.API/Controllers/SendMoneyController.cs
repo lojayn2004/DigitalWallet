@@ -1,6 +1,7 @@
 ﻿using DigitalWallet.Application.Common.Dtos.SendMoney;
 using DigitalWallet.Application.Features.BankTransactions.Commands.SendMoneyCommand;
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace DigitalWallet.API.Controllers
@@ -10,6 +11,7 @@ namespace DigitalWallet.API.Controllers
     public class SendMoneyController(ISender _sender): APIBaseController
     {
         [HttpPost]
+        [Authorize]
         public async Task<IActionResult> Send(SendMoneyDto sendDto, CancellationToken ct)
         {
             var command = new SendMoneyCommand(sendDto);
