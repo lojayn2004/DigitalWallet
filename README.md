@@ -142,4 +142,5 @@ The application follows Clean Architecture to separate business rules from infra
 ## Disclaimer
 
 - This README was better formatted with AI assistance.
+- some fluent assertions where done with ai
 - The authentication implementation was adapted from a previous project.
