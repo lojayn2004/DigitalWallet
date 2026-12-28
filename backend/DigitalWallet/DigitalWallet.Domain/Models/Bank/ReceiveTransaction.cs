@@ -1,4 +1,6 @@
-﻿using System.Text.Json;
+﻿using DigitalWallet.Domain.Result;
+using DigitalWallet.Domain.Result.Errors;
+using System.Text.Json;
 
 namespace DigitalWallet.Domain.Models.Bank
 {
@@ -21,6 +23,8 @@ namespace DigitalWallet.Domain.Models.Bank
         public static ReceiveTransaction Create(Guid accountId, string referenceCode, DateTimeOffset receivedAt, 
             decimal amount, JsonDocument? extraInfo = null)
         {
+            
+
             var transaction = new ReceiveTransaction()
             {
                 Id = Guid.NewGuid(),

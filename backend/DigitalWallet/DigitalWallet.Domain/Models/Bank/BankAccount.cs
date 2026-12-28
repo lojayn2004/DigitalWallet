@@ -1,4 +1,7 @@
-﻿namespace DigitalWallet.Domain.Models.Bank
+﻿using DigitalWallet.Domain.Result;
+using DigitalWallet.Domain.Result.Errors;
+
+namespace DigitalWallet.Domain.Models.Bank
 {
     public class BankAccount
     {
@@ -19,8 +22,13 @@
 
         // later we could add created at 
 
-        public static BankAccount Create(Guid bankId, Guid userId, decimal balance, string currency)
+        public static Result<BankAccount> Create(Guid bankId, Guid userId, decimal balance, string currency)
         {
+            if (balance < 0)
+                return Result<BankAccount>.Failure(AccountErrors.AccountBalanceGreaterThanZero);
+
+
+
             var newAccount = new BankAccount()
             {
                 Id = Guid.NewGuid(),
@@ -30,7 +38,7 @@
                 Currency = currency
             };
 
-            return newAccount;
+            return Result<BankAccount>.Success(newAccount);
 
         }
 

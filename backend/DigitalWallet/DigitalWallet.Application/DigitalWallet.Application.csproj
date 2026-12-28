@@ -7,7 +7,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="Features\Auth\Commands\Login\" />
     <Folder Include="Features\BankAccounts\Commands\DeleteBankAccount\" />
     <Folder Include="Features\BankAccounts\Queries\GetAllMyBankAccounts\" />
     <Folder Include="Features\BankTransactions\Queries\GetMyTransactions\" />

@@ -19,8 +19,6 @@ namespace DigitalWallet.Infrastructure.Data.Configurations
                 .HasMaxLength(600)
                 .IsRequired();
 
-
-            //builder.ComplexProperty(b => b.ExtraInfo, b => b.ToJson());
             builder.Property(e => e.ExtraInfo)
               .HasColumnType("jsonb");
 

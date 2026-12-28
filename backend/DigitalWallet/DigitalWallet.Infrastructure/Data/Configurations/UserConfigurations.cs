@@ -1,5 +1,4 @@
-﻿using DigitalWallet.Domain.Models.User;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace DigitalWallet.Infrastructure.Data.Configurations
@@ -13,6 +12,8 @@ namespace DigitalWallet.Infrastructure.Data.Configurations
             builder.Property(u => u.Name)
                 .HasMaxLength(500)
                 .IsRequired();
+
+
 
             builder.HasMany(u => u.MyAccounts)
                 .WithOne()
